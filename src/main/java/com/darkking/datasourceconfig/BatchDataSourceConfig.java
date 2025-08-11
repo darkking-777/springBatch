@@ -1,9 +1,9 @@
 package com.darkking.datasourceconfig;
 
 import javax.sql.DataSource;
-
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.batch.BatchDataSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.SyncTaskExecutor;
@@ -25,6 +25,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 public class BatchDataSourceConfig {
 
     @Bean(name = "batchDataSource")
+    @BatchDataSource
     @ConfigurationProperties(prefix = "spring.datasource.batch")
     public DataSource batchDataSource() {
         return DataSourceBuilder.create().build();
