@@ -10,12 +10,21 @@ public class BatchConfig {
     @Qualifier("mfMasterJob")
     Job mfMasterJob;
 
-    public BatchConfig(Job mfMasterJob)
+    @Qualifier("simpleJob")
+    Job simpleJob;
+
+    public BatchConfig(Job mfMasterJob , Job simpleJob)
     {
         this.mfMasterJob = mfMasterJob;
+        this.simpleJob = simpleJob;
     }
 
     public Job getMfMasterJob() {
         return mfMasterJob;
     }
+
+    public Job getSimpleJob() {
+        return simpleJob;
+    }
+
 }

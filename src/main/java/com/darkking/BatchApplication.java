@@ -6,7 +6,6 @@ import org.springframework.batch.core.JobParametersBuilder;
 import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -43,8 +42,8 @@ public class BatchApplication implements CommandLineRunner {
 			return;
 		}
 
-		String jobName = args[0];
-		Job job = batchConfig.getMfMasterJob(); // A method you'll create in BatchConfig
+		String jobName = args[0].split("=")[1];
+		Job job = getJobByJobName(jobName);
 
 		if (job == null) {
 			System.out.println("No job found with name: " + jobName);
@@ -56,6 +55,18 @@ public class BatchApplication implements CommandLineRunner {
 				.toJobParameters();
 
 		jobLauncher.run(job, jobParameters);
+	}
+
+	private Job getJobByJobName(String jobName) {
+		switch (jobName)
+		{
+			case "mfMasterJob":
+				return batchConfig.getMfMasterJob();
+			case "simpleJob":
+				return batchConfig.getSimpleJob();
+			default:
+				return null;
+		}
 	}
 
 	@Bean
